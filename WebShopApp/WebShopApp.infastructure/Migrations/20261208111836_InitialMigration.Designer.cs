@@ -5,22 +5,22 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using WebShopApp.Data;
+using WebShopApp.Infrastructure.Data;
 
 #nullable disable
 
-namespace WebShopApp.infastructure.Migrations
+namespace WebShopApp.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261208104113_InitialMigrate")]
-    partial class InitialMigrate
+    [Migration("20261208111836_InitialMigration")]
+    partial class InitialMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.2")
+                .HasAnnotation("ProductVersion", "8.0.23")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -162,7 +162,7 @@ namespace WebShopApp.infastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("WebShopApp.infastructure.Data.Domain.ApplicationUser", b =>
+            modelBuilder.Entity("WebShopApp.infrastructure.Data.Domain.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -242,7 +242,7 @@ namespace WebShopApp.infastructure.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("WebShopApp.infastructure.Data.Domain.Brand", b =>
+            modelBuilder.Entity("WebShopApp.infrastructure.Data.Domain.Brand", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -260,7 +260,7 @@ namespace WebShopApp.infastructure.Migrations
                     b.ToTable("Brands");
                 });
 
-            modelBuilder.Entity("WebShopApp.infastructure.Data.Domain.Category", b =>
+            modelBuilder.Entity("WebShopApp.infrastructure.Data.Domain.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -278,7 +278,7 @@ namespace WebShopApp.infastructure.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("WebShopApp.infastructure.Data.Domain.Order", b =>
+            modelBuilder.Entity("WebShopApp.infrastructure.Data.Domain.Order", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -314,7 +314,7 @@ namespace WebShopApp.infastructure.Migrations
                     b.ToTable("Orders");
                 });
 
-            modelBuilder.Entity("WebShopApp.infastructure.Data.Domain.Product", b =>
+            modelBuilder.Entity("WebShopApp.infrastructure.Data.Domain.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -366,7 +366,7 @@ namespace WebShopApp.infastructure.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("WebShopApp.infastructure.Data.Domain.ApplicationUser", null)
+                    b.HasOne("WebShopApp.infrastructure.Data.Domain.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -375,7 +375,7 @@ namespace WebShopApp.infastructure.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("WebShopApp.infastructure.Data.Domain.ApplicationUser", null)
+                    b.HasOne("WebShopApp.infrastructure.Data.Domain.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -390,7 +390,7 @@ namespace WebShopApp.infastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("WebShopApp.infastructure.Data.Domain.ApplicationUser", null)
+                    b.HasOne("WebShopApp.infrastructure.Data.Domain.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -399,22 +399,22 @@ namespace WebShopApp.infastructure.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("WebShopApp.infastructure.Data.Domain.ApplicationUser", null)
+                    b.HasOne("WebShopApp.infrastructure.Data.Domain.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("WebShopApp.infastructure.Data.Domain.Order", b =>
+            modelBuilder.Entity("WebShopApp.infrastructure.Data.Domain.Order", b =>
                 {
-                    b.HasOne("WebShopApp.infastructure.Data.Domain.Product", "Product")
+                    b.HasOne("WebShopApp.infrastructure.Data.Domain.Product", "Product")
                         .WithMany("Orders")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("WebShopApp.infastructure.Data.Domain.ApplicationUser", "User")
+                    b.HasOne("WebShopApp.infrastructure.Data.Domain.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -425,15 +425,15 @@ namespace WebShopApp.infastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("WebShopApp.infastructure.Data.Domain.Product", b =>
+            modelBuilder.Entity("WebShopApp.infrastructure.Data.Domain.Product", b =>
                 {
-                    b.HasOne("WebShopApp.infastructure.Data.Domain.Brand", "Brand")
+                    b.HasOne("WebShopApp.infrastructure.Data.Domain.Brand", "Brand")
                         .WithMany("Products")
                         .HasForeignKey("BrandId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("WebShopApp.infastructure.Data.Domain.Category", "Category")
+                    b.HasOne("WebShopApp.infrastructure.Data.Domain.Category", "Category")
                         .WithMany("Products")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -444,17 +444,17 @@ namespace WebShopApp.infastructure.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("WebShopApp.infastructure.Data.Domain.Brand", b =>
+            modelBuilder.Entity("WebShopApp.infrastructure.Data.Domain.Brand", b =>
                 {
                     b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("WebShopApp.infastructure.Data.Domain.Category", b =>
+            modelBuilder.Entity("WebShopApp.infrastructure.Data.Domain.Category", b =>
                 {
                     b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("WebShopApp.infastructure.Data.Domain.Product", b =>
+            modelBuilder.Entity("WebShopApp.infrastructure.Data.Domain.Product", b =>
                 {
                     b.Navigation("Orders");
                 });

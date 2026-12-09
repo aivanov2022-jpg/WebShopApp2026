@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace WebShopApp.infastructure.Data.Domain
+namespace WebShopApp.infrastructure.Data.Domain
 {
     public class Order
     {

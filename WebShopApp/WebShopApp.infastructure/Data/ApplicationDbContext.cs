@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-using WebShopApp.infastructure.Data.Domain;
+using WebShopApp.infrastructure.Data.Domain;
 
-namespace WebShopApp.Data
+namespace WebShopApp.Infrastructure.Data
 {
     public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
